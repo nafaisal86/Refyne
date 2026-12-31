@@ -25,9 +25,11 @@ let img,out,size=1920;
 function show(s){c.width=s.width;c.height=s.height;x.drawImage(s,0,0)}
 function reset(){out=null;$('save').disabled=$('cmp').disabled=true;if(img)show(img)}
 $('s').oninput=reset;
-$('f').onchange=e=>{const file=e.target.files[0];if(!file)return;const i=new Image();
+function load(src){const i=new Image();
  i.onload=()=>{img=i;reset();$('go').disabled=false;$('m').textContent=i.width+' × '+i.height};
- i.onerror=()=>$('m').textContent='এই ছবিটা খোলা যাচ্ছে না।';i.src=URL.createObjectURL(file)};
+ i.onerror=()=>$('m').textContent='এই ছবিটা খোলা যাচ্ছে না।';i.src=src}
+$('f').onchange=e=>{const file=e.target.files[0];if(file)load(URL.createObjectURL(file))};
+if(window.Android)$('f').onclick=e=>{e.preventDefault();Android.pick()};
 function canvas(w,h){const k=document.createElement('canvas');k.width=w;k.height=h;return k}
 function resize(src,w,h){let cur=src,cw=src.width,ch=src.height;
  do{const r=w/cw,f=r>1?Math.min(r,1.5):Math.max(r,.5);
